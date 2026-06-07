@@ -1,0 +1,64 @@
+{
+  "comment": "A2M Configuration - Long-Only Portfolio Management",
+
+  "model": "A2M",
+  "market": "DJIA",
+  "relation_file": "industry_classification.npy",
+
+  "comment_data": "Data Parameters",
+  "data_dir": "data",
+  "num_assets": 24,
+  "in_features": 6,
+  "window_len": 13,
+  "trade_len": 21,
+  "max_steps": 88,
+  "batch_size": 256,
+  "norm_type": "standard",
+  "use_full_data_for_test": true,
+  "test_start_idx": null,
+
+  "comment_analyst": "Analyst Layer Parameters",
+  "analyst_hidden_dim": 128,
+  "analyst_num_blocks": 4,
+  "analyst_kernel_size": 2,
+
+  "comment_manager": "Manager Layer Parameters",
+  "manager_hidden_dim": 64,
+  "D_a": 32,
+  "gcn_order": 2,
+  "use_adaptive": true,
+
+  "comment_training": "Training Parameters",
+  "phase1_epochs": 2000,
+  "phase2_epochs": 2000,
+  "lr_analyst": 0.0001,
+  "lr_manager": 0.0003,
+  "dropout": 0.3,
+  "weight_decay": 0.001,
+  "grad_clip": 100.0,
+  "gamma": 0.99,
+  "dsr_eta": 0.1,
+  "reward_type": "return",
+  "reward_scale": 1,
+  "comment_reward_scale": "reward_scale_base applies to Analyst/Manager raw rewards; reward_scale_diff applies to r_final - r_ind",
+  "reward_scale_base": 10,
+  "reward_scale_diff": 50,
+  "comment_reward_mode": "Manager optimizes differential reward (r_final - r_ind) with vanilla REINFORCE",
+  "eval_interval": 1,
+
+  "comment_env": "Environment Parameters",
+  "fee": 0.001,
+  "time_cost": 0.0,
+
+  "comment_tag": "Optional tag for save directory naming",
+  "tag": "prod",
+  "output_dir": "outputs",
+
+  "comment_device": "Device",
+  "device": "cuda:0",
+
+  "baseline_decay": 0.9,
+  "risk_lambda": 0.1,   
+
+  "max_asset_weight": 0
+}

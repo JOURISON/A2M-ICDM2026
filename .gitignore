@@ -1,0 +1,33 @@
+# Legacy local development tree
+/src/
+
+# Data and generated artifacts
+/data
+/outputs/
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.csv
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and notebooks
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+*.swp

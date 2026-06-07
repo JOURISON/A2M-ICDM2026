@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2m"
+version = "0.1.0"
+description = "Analyst-to-Manager hierarchical reinforcement learning for portfolio management"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.21",
+    "pandas>=1.3",
+    "torch>=1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+]
+
+[project.scripts]
+a2m-train = "a2m.run_a2m:main"
+
+[tool.setuptools.packages.find]
+include = ["a2m*"]

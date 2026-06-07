@@ -1,0 +1,58 @@
+{
+  "comment": "A2M Test Configuration - Small scale for debugging",
+
+  "model": "A2M",
+  "market": "DJIA",
+  "relation_file": "industry_classification.npy",
+
+  "comment_data": "Data Parameters",
+  "data_dir": "data",
+  "num_assets": 24,
+  "in_features": 6,
+  "window_len": 13,
+  "trade_len": 21,
+  "max_steps": 12,
+  "batch_size": 32,
+  "norm_type": "div-last",
+  "use_full_data_for_test": true,
+  "test_start_idx": null,
+
+  "comment_analyst": "Analyst Layer Parameters",
+  "analyst_hidden_dim": 64,
+  "analyst_num_blocks": 2,
+  "analyst_kernel_size": 2,
+
+  "comment_manager": "Manager Layer Parameters",
+  "manager_hidden_dim": 32,
+  "D_a": 16,
+  "gcn_order": 2,
+  "use_adaptive": true,
+
+  "comment_training": "Training Parameters (SMALL FOR TESTING)",
+  "phase1_epochs": 3,
+  "phase2_epochs": 5,
+  "lr_analyst": 0.0001,
+  "lr_manager": 0.00005,
+  "dropout": 0.3,
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "gamma": 0.99,
+  "dsr_eta": 0.01,
+  "reward_type": "dsr",
+  "reward_scale": 1.0,
+  "comment_reward_scale": "reward_scale_base applies to Analyst/Manager raw rewards; reward_scale_diff applies to r_final - r_ind",
+  "reward_scale_base": 1.0,
+  "reward_scale_diff": 1.0,
+  "eval_interval": 1,
+
+  "comment_env": "Environment Parameters",
+  "fee": 0.001,
+  "time_cost": 0.0,
+
+  "comment_tag": "Optional tag for save directory naming",
+  "tag": "debug",
+  "output_dir": "outputs",
+
+  "comment_device": "Device",
+  "device": "cuda:0"
+}
